@@ -15,7 +15,7 @@
  */
 
 terraform {
-  required_version = ">= 0.13"
+  required_version = ">= 1.3"
   required_providers {
 
     google = {
@@ -29,11 +29,11 @@ terraform {
   }
 
   provider_meta "google" {
-    module_name = "blueprints/terraform/terraform-google-group/v1.0.3"
+    module_name = "blueprints/terraform/terraform-google-group/v1.1.0"
   }
 
   provider_meta "google-beta" {
-    module_name = "blueprints/terraform/terraform-google-group/v1.0.3"
+    module_name = "blueprints/terraform/terraform-google-group/v1.1.0"
   }
 
 }
