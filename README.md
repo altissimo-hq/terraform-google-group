@@ -153,6 +153,18 @@ project with the necessary APIs enabled.
 To use the Cloud Identity Groups API, you must have Google Groups for Business
 enabled for your domain and allow end users to create groups.
 
+## Using this module with an AI agent
+
+Altissimo publishes an [agent skill](https://github.com/altissimo-hq/agent-skills) for its
+Terraform modules. It teaches AI coding agents how this module behaves, what to check
+before an apply, how to upgrade it, and how to report a problem.
+
+- **Claude Code:** `/plugin marketplace add altissimo-hq/agent-skills`, then
+  `/plugin install terraform-modules@altissimo-skills`
+- **Codex:** `codex plugin marketplace add https://github.com/altissimo-hq/agent-skills.git`,
+  then `codex plugin add terraform-modules@altissimo-skills`
+- **Other agents:** see the [agent-skills README](https://github.com/altissimo-hq/agent-skills#readme).
+
 ## Contributing
 
 Refer to the [contribution guidelines](./CONTRIBUTING.md) for information on
