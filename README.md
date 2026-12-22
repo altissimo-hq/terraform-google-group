@@ -3,6 +3,52 @@
 This module manages Cloud Identity Groups and Memberships using the
 [Cloud Identity Group API](https://cloud.google.com/identity/docs/groups).
 
+## About this fork
+
+This is Altissimo's fork of
+[terraform-google-modules/terraform-google-group](https://github.com/terraform-google-modules/terraform-google-group),
+published as [`altissimo-hq/group/google`](https://registry.terraform.io/modules/altissimo-hq/group/google/latest).
+It exists so you can **manage groups that Terraform didn't create**: import an existing
+group into this module and keep managing it, without Terraform deleting and re-creating it.
+
+**Why upstream can't do that today.** `initial_group_config` only applies when a group is
+created, and the provider treats any change to it as delete-and-recreate. Google never
+returns it, so an imported group has no value for it in state, while the module always
+sets one (`EMPTY` by default). On upstream, the first plan after an import shows:
+
+```
+# module.group.google_cloud_identity_group.group must be replaced
+  + initial_group_config = "EMPTY" # forces replacement
+```
+
+The provider's import code is meant to fill in `EMPTY`, but that check never fires.
+
+**The one change.** This fork adds `lifecycle { ignore_changes = [initial_group_config] }` to
+the group. Everything else follows upstream:
+
+- the inputs and outputs are the same, so moving between the two is a `source` and
+  `version` change;
+- the version line is separate (1.x here, 0.x upstream), and the provider range is
+  `>= 6.0, < 9`.
+
+**Which to use.** If Terraform creates all your groups, upstream works the same. Use this fork
+if you import existing groups, or already have imported groups in state. Those keep the
+empty value, so moving them back to upstream would plan a replacement.
+
+**Importing a group:**
+
+```hcl
+import {
+  id = "groups/<group id>" # the group's resource name
+  to = module.group.google_cloud_identity_group.group
+}
+```
+
+**When this fork goes away.** If upstream adds the same `ignore_changes`, everyone can switch
+back by changing `source` and `version`. If only the provider fixes its import, new imports
+will work on upstream, but groups imported before then need a `terraform state rm` and a
+fresh import before switching.
+
 ## Usage
 
 Basic usage of this module is as follows:
@@ -15,8 +61,8 @@ provider "google-beta" {
 }
 
 module "group" {
-  source  = "terraform-google-modules/group/google"
-  version = "~> 0.9"
+  source  = "altissimo-hq/group/google"
+  version = "~> 1.1"
 
   id           = "example-group@example.com"
   display_name = "example-group"
