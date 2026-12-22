@@ -4,5 +4,12 @@
   "forkProcessing": "enabled",
   "terraform": {
     "enabled": true
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Upstream's workflows don't run in this fork (lint is disabled, stale only runs in Google-owned repos). Upstream keeps them current; we pick that up when we sync.",
+      "matchFileNames": [".github/workflows/lint.yaml", ".github/workflows/stale.yml"],
+      "enabled": false
+    }
+  ]
 }
