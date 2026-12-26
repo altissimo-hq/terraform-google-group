@@ -29,11 +29,11 @@ terraform {
   }
 
   provider_meta "google" {
-    module_name = "blueprints/terraform/terraform-google-group/v1.1.0"
+    module_name = "altissimo-hq/terraform-google-group"
   }
 
   provider_meta "google-beta" {
-    module_name = "blueprints/terraform/terraform-google-group/v1.1.0"
+    module_name = "altissimo-hq/terraform-google-group"
   }
 
 }

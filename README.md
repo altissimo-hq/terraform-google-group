@@ -23,6 +23,12 @@ sets one (`EMPTY` by default). On upstream, the first plan after an import shows
 
 The provider's import code is meant to fill in `EMPTY`, but that check never fires.
 
+This was reported upstream in
+[issue #67](https://github.com/terraform-google-modules/terraform-google-group/issues/67)
+(2024), and [PR #87](https://github.com/terraform-google-modules/terraform-google-group/pull/87)
+(2025) proposed the same `ignore_changes` (its author hadn't signed Google's CLA). Neither got a
+maintainer response, and a stale bot closed both.
+
 **The one change.** This fork adds `lifecycle { ignore_changes = [initial_group_config] }` to
 the group. Everything else follows upstream:
 
@@ -76,40 +82,69 @@ module "group" {
 
 Functional examples are included in the [examples](./examples/) directory.
 
+**Memberships are additive, not authoritative.** The module manages only the owners,
+managers and members you list. Anyone added to the group another way (the Admin console,
+Google Groups, another Terraform config) stays in the group and doesn't show up in the plan.
+Removing someone from a list removes their membership.
+
 <!-- BEGINNING OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
+## Requirements
+
+| Name | Version |
+| ---- | ------- |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.3 |
+| <a name="requirement_google"></a> [google](#requirement\_google) | >= 6.0, < 9 |
+| <a name="requirement_google-beta"></a> [google-beta](#requirement\_google-beta) | >= 6.0, < 9 |
+
+## Providers
+
+| Name | Version |
+| ---- | ------- |
+| <a name="provider_google"></a> [google](#provider\_google) | >= 6.0, < 9 |
+| <a name="provider_google-beta"></a> [google-beta](#provider\_google-beta) | >= 6.0, < 9 |
+
+## Modules
+
+No modules.
+
+## Resources
+
+| Name | Type |
+| ---- | ---- |
+| [google-beta_google_cloud_identity_group.group](https://registry.terraform.io/providers/hashicorp/google-beta/latest/docs/resources/google_cloud_identity_group) | resource |
+| [google-beta_google_cloud_identity_group_membership.managers](https://registry.terraform.io/providers/hashicorp/google-beta/latest/docs/resources/google_cloud_identity_group_membership) | resource |
+| [google-beta_google_cloud_identity_group_membership.members](https://registry.terraform.io/providers/hashicorp/google-beta/latest/docs/resources/google_cloud_identity_group_membership) | resource |
+| [google-beta_google_cloud_identity_group_membership.owners](https://registry.terraform.io/providers/hashicorp/google-beta/latest/docs/resources/google_cloud_identity_group_membership) | resource |
+| [google_organization.org](https://registry.terraform.io/providers/hashicorp/google/latest/docs/data-sources/organization) | data source |
+
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
-| customer\_id | Customer ID of the organization to create the group in. One of domain or customer\_id must be specified | `string` | `""` | no |
-| description | Description of the group | `string` | `""` | no |
-| display\_name | Display name of the group | `string` | `""` | no |
-| domain | Domain of the organization to create the group in. One of domain or customer\_id must be specified | `string` | `""` | no |
-| id | ID of the group. For Google-managed entities, the ID must be the email address the group | `string` | n/a | yes |
-| initial\_group\_config | The initial configuration options for creating a Group. See the API reference for possible values. Possible values are INITIAL\_GROUP\_CONFIG\_UNSPECIFIED, WITH\_INITIAL\_OWNER, and EMPTY. | `string` | `"EMPTY"` | no |
-| managers | Managers of the group. Each entry is the ID of an entity. For Google-managed entities, the ID must be the email address of an existing group, user or service account | `list(string)` | `[]` | no |
-| members | Members of the group. Each entry is the ID of an entity. For Google-managed entities, the ID must be the email address of an existing group, user or service account | `list(string)` | `[]` | no |
-| owners | Owners of the group. Each entry is the ID of an entity. For Google-managed entities, the ID must be the email address of an existing group, user or service account | `list(string)` | `[]` | no |
-| types | The type of the group to be created. More info: https://cloud.google.com/identity/docs/groups#group_properties | `list(string)` | <pre>[<br>  "default"<br>]</pre> | no |
+| ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_customer_id"></a> [customer\_id](#input\_customer\_id) | Customer ID of the organization to create the group in. One of domain or customer\_id must be specified | `string` | `""` | no |
+| <a name="input_description"></a> [description](#input\_description) | Description of the group | `string` | `""` | no |
+| <a name="input_display_name"></a> [display\_name](#input\_display\_name) | Display name of the group | `string` | `""` | no |
+| <a name="input_domain"></a> [domain](#input\_domain) | Domain of the organization to create the group in. One of domain or customer\_id must be specified | `string` | `""` | no |
+| <a name="input_id"></a> [id](#input\_id) | ID of the group. For Google-managed entities, the ID must be the email address the group | `string` | n/a | yes |
+| <a name="input_initial_group_config"></a> [initial\_group\_config](#input\_initial\_group\_config) | The initial configuration options for creating a Group. See the API reference for possible values. Possible values are INITIAL\_GROUP\_CONFIG\_UNSPECIFIED, WITH\_INITIAL\_OWNER, and EMPTY. | `string` | `"EMPTY"` | no |
+| <a name="input_managers"></a> [managers](#input\_managers) | Managers of the group. Each entry is the ID of an entity. For Google-managed entities, the ID must be the email address of an existing group, user or service account | `list(string)` | `[]` | no |
+| <a name="input_members"></a> [members](#input\_members) | Members of the group. Each entry is the ID of an entity. For Google-managed entities, the ID must be the email address of an existing group, user or service account | `list(string)` | `[]` | no |
+| <a name="input_owners"></a> [owners](#input\_owners) | Owners of the group. Each entry is the ID of an entity. For Google-managed entities, the ID must be the email address of an existing group, user or service account | `list(string)` | `[]` | no |
+| <a name="input_types"></a> [types](#input\_types) | The type of the group to be created. More info: https://cloud.google.com/identity/docs/groups#group_properties | `list(string)` | <pre>[<br/>  "default"<br/>]</pre> | no |
 
 ## Outputs
 
 | Name | Description |
-|------|-------------|
-| id | ID of the group. For Google-managed entities, the ID is the email address the group |
-| name | Name of the group with the domain removed. For Google-managed entities, the ID is the email address the group |
-| resource\_name | Resource name of the group in the format: groups/{group\_id}, where group\_id is the unique ID assigned to the group. |
-
+| ---- | ----------- |
+| <a name="output_id"></a> [id](#output\_id) | ID of the group. For Google-managed entities, the ID is the email address the group |
+| <a name="output_name"></a> [name](#output\_name) | Name of the group with the domain removed. For Google-managed entities, the ID is the email address the group |
+| <a name="output_resource_name"></a> [resource\_name](#output\_resource\_name) | Resource name of the group in the format: groups/{group\_id}, where group\_id is the unique ID assigned to the group. |
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
 
 ## Limitations
 
 The provider is still under development, the following are known issues or
 limitations:
-
-* Updating a `google_cloud_identity_group_membership` to remove a role fails
-    with an error
-    ([link](https://github.com/hashicorp/terraform-provider-google/issues/7616)).
 
 * Updating a `google_cloud_identity_group_membership` to change the role of a
     member fails with the following error due to Terraform trying to create the
@@ -147,8 +182,8 @@ These sections describe requirements for using this module.
 
 The following dependencies must be available:
 
-* [Terraform][terraform] v0.13
-* [Terraform Provider for GCP][terraform-provider-gcp] plugin v2.0
+* [Terraform][terraform] 1.3 or later
+* [Terraform Provider for GCP][terraform-provider-gcp] (`google` and `google-beta`) 6.0 or later, below 9
 
 ### Permissions
 
