@@ -1,5 +1,10 @@
 # Changelog
 
+> **Fork note:** this changelog is upstream's
+> ([terraform-google-modules/terraform-google-group](https://github.com/terraform-google-modules/terraform-google-group))
+> and stops at 0.9.0, the version this fork is based on. The fork's own releases (1.x) are
+> listed in [GitHub Releases](https://github.com/altissimo-hq/terraform-google-group/releases).
+
 All notable changes to this project will be documented in this file.
 
 The format is based on

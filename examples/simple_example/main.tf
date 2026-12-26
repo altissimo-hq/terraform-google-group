@@ -16,7 +16,6 @@
 
 # Required if using User ADCs (Application Default Credentials) for Cloud Identity API.
 # provider "google-beta" {
-#   version               = "~> 3.0"
 #   user_project_override = true
 #   billing_project       = var.project_id
 # }
@@ -34,8 +33,8 @@ resource "google_service_account" "member" {
 }
 
 module "inner_group" {
-  source  = "terraform-google-modules/group/google"
-  version = "~> 0.8"
+  source  = "altissimo-hq/group/google"
+  version = "~> 1.1"
 
   id           = "group-module-test-inner-group-${var.suffix}@${var.domain}"
   display_name = "group-module-test-inner-group-${var.suffix}"
@@ -46,8 +45,8 @@ module "inner_group" {
 }
 
 module "group" {
-  source  = "terraform-google-modules/group/google"
-  version = "~> 0.8"
+  source  = "altissimo-hq/group/google"
+  version = "~> 1.1"
 
   id           = "group-module-test-group-${var.suffix}@${var.domain}"
   display_name = "group-module-test-group-${var.suffix}"
